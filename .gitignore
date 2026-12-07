@@ -1,0 +1,33 @@
+# Build output
+build/
+*.o
+*.exe
+*.out
+gemm_naive
+gemm_tiled
+vector_add
+
+# Model weights: large, downloaded from Hugging Face
+*.safetensors
+*.bin
+models/
+weights/
+
+# Profiler reports (Nsight)
+*.ncu-rep
+*.nsys-rep
+*.qdrep
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Local tool settings
+.claude/settings.local.json
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
