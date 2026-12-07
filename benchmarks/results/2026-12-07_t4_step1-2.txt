@@ -1,0 +1,26 @@
+Date: 2026-12-07
+Platform: Kaggle notebook, 2x Tesla T4 (only GPU 0 used), 15360 MiB each
+Driver: 580.178.04, CUDA 13.0
+Build: nvcc -O3 -arch=sm_75
+Commit: a0486eb
+
+Time: 0.766258 ms, Bandwidth: 262.739974 GB/s
+Success
+gemm_naive: 0.007886 ms, 70.172698 GFLOP/s
+M=33, K=65, N=129
+gemm_naive: success
+gemm_naive: 6.451200 ms, 332.881269 GFLOP/s
+M=1024, K=1024, N=1024
+gemm_naive: success
+gemm_naive: 42.782429 ms, 401.563672 GFLOP/s
+M=2048, K=2048, N=2048
+gemm_naive: success
+gemm_tiled: 0.009933 ms, 55.715412 GFLOP/s
+M=33, K=65, N=129
+gemm_tiled: success
+gemm_tiled: 3.272083 ms, 656.304703 GFLOP/s
+M=1024, K=1024, N=1024
+gemm_tiled: success
+gemm_tiled: 29.542690 ms, 581.526903 GFLOP/s
+M=2048, K=2048, N=2048
+gemm_tiled: success
