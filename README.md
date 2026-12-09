@@ -80,7 +80,10 @@ The 33x65x129 correctness runs (~8-10 µs) are dominated by launch overhead and 
 Each FMA (2 FLOP) reads two floats (8 bytes) from global memory: 0.25 FLOP/byte.
 If every read came from DRAM, the limit would be 0.25 x 320 GB/s = **80 GFLOP/s**. Measured: **333-402 GFLOP/s**.
 
-> TODO (my explanation): where does the data come from, if not from DRAM?
+**Why it beats the DRAM roofline.** The 80 GFLOP/s limit assumes every load comes from DRAM. In practice, many loads hit in L1 or L2.
+Each element of A is read by all N threads in its row of C, and each element of B by all M threads in its column, so the same address is requested many times.
+Threads that need the same data run close together in time (same block, or neighboring blocks scheduled together), so a repeated request often arrives while the data is still in the cache.
+This reuse is not planned or guaranteed: it depends on the scheduling order and on matrix size versus cache size.
 
 ### Tiled GEMM is 2x faster, not 16x
 
@@ -92,7 +95,9 @@ The real speedup is much smaller, for two reasons:
    The bottleneck moved from DRAM to shared memory and instruction issue inside the SM.
    *Hypothesis, to confirm with Nsight Compute.*
 
-> TODO (my explanation): why is the tiled kernel still only ~8% of peak?
+**Why only ~8% of peak.** Tiling removes the DRAM bottleneck by reusing each loaded value 16 times, but the inner loop still reads 2 floats from shared memory per FMA.
+Per SM and per clock, the 64 cores could do 64 FMAs, which need 128 floats, while shared memory delivers only 32 (one per bank). So the cores can work at most 25% of the time: a ceiling of ~2 TFLOP/s.
+The measured 656 GFLOP/s is about a third of that ceiling. *Hypothesis, to confirm with Nsight Compute:* the rest is lost to loading the next tile from DRAM, waiting at `__syncthreads`, and non-FMA instructions (shared loads, address math, loop control).
 
 ### Open question: why is tiled slower at 2048 than at 1024?
 
@@ -105,4 +110,5 @@ Next check: repeat each size several times while logging `nvidia-smi --query-gpu
 
 ## Lessons so far
 
-> TODO: 2-3 lines in my own words.
+- A paper estimate is only as good as its assumption about the bottleneck. I expected 16x from tiling and measured 2x, because both assumptions were wrong: the naive kernel was not reading everything from DRAM (the caches helped), and removing DRAM did not remove the memory limit.
+- Removing one bottleneck exposes the next: after tiling, shared memory bandwidth became the limit (25% ceiling).
