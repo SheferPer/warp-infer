@@ -69,8 +69,10 @@ def main():
 
         run_kernel("softmax", [ROWS, DIM], dump_dir)
         x = load(dump_dir, "softmax_x").view(ROWS, DIM)
-        y = load(dump_dir, "softmax_y").view(ROWS, DIM)
-        results.append(compare("softmax", y, torch.softmax(x, dim=-1)))
+        reference = torch.softmax(x, dim=-1)
+        for name in ("softmax_atomic", "softmax_slots"):
+            y = load(dump_dir, f"{name}_y").view(ROWS, DIM)
+            results.append(compare(name, y, reference))
     return 0 if all(results) else 1
 
 

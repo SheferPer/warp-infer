@@ -1,0 +1,31 @@
+Date: 2026-12-29
+Platform: Kaggle notebook, Tesla T4 (driver not recorded for this run)
+Build: nvcc -O3 -arch=sm_75
+Commit: 570c86b
+
+rows=33, dim=900
+rmsnorm_atomic: 0.024678 ms, 9.627978 GB/s
+rmsnorm_slots: 0.012206 ms, 19.466218 GB/s
+rmsnorm_atomic: success
+rmsnorm_slots: success
+rows=4096, dim=896
+rmsnorm_atomic: 0.364659 ms, 80.513951 GB/s
+rmsnorm_slots: 0.163751 ms, 179.297015 GB/s
+rmsnorm_atomic: success
+rmsnorm_slots: success
+rows=4096, dim=896
+rmsnorm_atomic: 0.368091 ms, 79.763332 GB/s
+rmsnorm_slots: 0.162174 ms, 181.041171 GB/s
+rmsnorm_atomic: success
+rmsnorm_slots: success
+rows=4096, dim=896
+rmsnorm_atomic: 0.378104 ms, 77.650999 GB/s
+rmsnorm_slots: 0.166871 ms, 175.945346 GB/s
+rmsnorm_atomic: success
+rmsnorm_slots: success
+
+python tests/test_against_pytorch.py
+silu: match, 16777216 values, max relative error 1.93e-07
+rmsnorm_atomic: match, 29700 values, max relative error 1.09e-07
+rmsnorm_slots: match, 29700 values, max relative error 1.09e-07
+softmax: match, 29700 values, max relative error 4.33e-07
