@@ -1,0 +1,13 @@
+Date: 2026-12-29
+Platform: Kaggle notebook, Tesla T4 (driver and CUDA version not recorded for this run)
+Build: nvcc -O3 -arch=sm_75
+Commit: 7e5810b
+
+silu: 0.560885 ms, 239.296285 GB/s
+silu: success
+rmsnorm: 0.026032 ms, 9.127116 GB/s
+rows=33, dim=900
+rmsnorm: success
+rmsnorm: 0.359017 ms, 81.779292 GB/s
+rows=4096, dim=896
+rmsnorm: success
