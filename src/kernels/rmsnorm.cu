@@ -4,6 +4,7 @@
 #include <cstdlib>
 #include <vector>
 #include "../cuda_check.h"
+#include "../dump.h"
 #include "../gemm_reference.h"
 #include "../gpu_timer.h"
 
@@ -72,6 +73,9 @@ int main(int argc, char** argv)
     printf("rmsnorm: %f ms, %f GB/s\n", ms, gb_per_s);
 
     CUDA_CHECK_ERROR(cudaMemcpy(h_y_gpu.data(), d_y, n * sizeof(float), cudaMemcpyDeviceToHost));
+    dump_floats("rmsnorm_x", h_x);
+    dump_floats("rmsnorm_weight", h_weight);
+    dump_floats("rmsnorm_y", h_y_gpu);
     CUDA_CHECK_ERROR(cudaFree(d_x));
     CUDA_CHECK_ERROR(cudaFree(d_weight));
     CUDA_CHECK_ERROR(cudaFree(d_y));

@@ -4,6 +4,7 @@
 #include <cstdlib>
 #include <vector>
 #include "../cuda_check.h"
+#include "../dump.h"
 #include "../gemm_reference.h"
 #include "../gpu_timer.h"
 
@@ -40,6 +41,8 @@ int main()
     printf("silu: %f ms, %f GB/s\n", ms, gb_per_s);
 
     CUDA_CHECK_ERROR(cudaMemcpy(h_y_gpu.data(), d_y, n * sizeof(float), cudaMemcpyDeviceToHost));
+    dump_floats("silu_x", h_x);
+    dump_floats("silu_y", h_y_gpu);
     CUDA_CHECK_ERROR(cudaFree(d_x));
     CUDA_CHECK_ERROR(cudaFree(d_y));
 

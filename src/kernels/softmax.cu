@@ -5,6 +5,7 @@
 #include <cstdlib>
 #include <vector>
 #include "../cuda_check.h"
+#include "../dump.h"
 #include "../gpu_timer.h"
 
 constexpr int THREADS = 128;
@@ -100,6 +101,8 @@ int main(int argc, char** argv)
     printf("softmax: %f ms, %f GB/s\n", ms, gb_per_s);
 
     CUDA_CHECK_ERROR(cudaMemcpy(h_y_gpu.data(), d_y, n * sizeof(float), cudaMemcpyDeviceToHost));
+    dump_floats("softmax_x", h_x);
+    dump_floats("softmax_y", h_y_gpu);
     CUDA_CHECK_ERROR(cudaFree(d_x));
     CUDA_CHECK_ERROR(cudaFree(d_y));
 

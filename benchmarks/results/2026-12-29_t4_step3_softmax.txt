@@ -1,0 +1,12 @@
+Date: 2026-12-29
+Platform: Kaggle notebook, 2x Tesla T4 (only GPU 0 used)
+Driver: 580.178.04
+Build: nvcc -O3 -arch=sm_75
+Commit: d18528a
+
+softmax: 0.028382 ms, 8.371480 GB/s
+rows=33, dim=900
+softmax: success
+softmax: 0.327230 ms, 89.723100 GB/s
+rows=4096, dim=896
+softmax: success
