@@ -62,8 +62,10 @@ def main():
         run_kernel("rmsnorm", [ROWS, DIM], dump_dir)
         x = load(dump_dir, "rmsnorm_x").view(ROWS, DIM)
         weight = load(dump_dir, "rmsnorm_weight")
-        y = load(dump_dir, "rmsnorm_y").view(ROWS, DIM)
-        results.append(compare("rmsnorm", y, F.rms_norm(x, (DIM,), weight=weight, eps=EPS)))
+        reference = F.rms_norm(x, (DIM,), weight=weight, eps=EPS)
+        for name in ("rmsnorm_atomic", "rmsnorm_slots"):
+            y = load(dump_dir, f"{name}_y").view(ROWS, DIM)
+            results.append(compare(name, y, reference))
 
         run_kernel("softmax", [ROWS, DIM], dump_dir)
         x = load(dump_dir, "softmax_x").view(ROWS, DIM)

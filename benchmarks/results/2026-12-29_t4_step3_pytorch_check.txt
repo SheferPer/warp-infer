@@ -1,0 +1,8 @@
+Date: 2026-12-29
+Platform: Kaggle notebook, Tesla T4
+Command: python tests/test_against_pytorch.py (PyTorch reference computed on the CPU in double)
+Commit: 055c74e
+
+silu: match, 16777216 values, max relative error 1.93e-07
+rmsnorm: match, 29700 values, max relative error 1.09e-07
+softmax: match, 29700 values, max relative error 4.33e-07
